@@ -5,17 +5,17 @@
   const cw3 = document.getElementById('cw3');
   const answer = document.getElementById('answer');
 
-  // --- example ---
+ 
   example.addEventListener("click", function() {
     fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
       .then(array => {
         console.log(array);
-        answer.innerHTML = JSON.stringify(array);
+         answer.textContent = JSON.stringify(array);
       });
   });
 
-  // --- CW1: wszystkie posty w tabeli z kolorami ---
+ 
   cw1.addEventListener("click", function () {
     answer.innerHTML = "<p><em>Loading...</em></p>";
 
@@ -25,7 +25,7 @@
         .then(posts => {
           console.log(posts);
 
-          // Tworzymy tabelę HTML z nagłówkiem
+          
           let html = `
             <table style="width: 80%; margin: auto; border-collapse: collapse; text-align: center;">
               <tr style="background-color: #f0f0f0;">
@@ -56,7 +56,7 @@
     }, 1000);
   });
 
-  // --- CW2: pojedynczy post w tabeli ---
+  
   cw2.addEventListener("click", function () {
     const selectedId = document.getElementById("postSelect").value;
     answer.innerHTML = "<p><em>Loading...</em></p>";
@@ -89,7 +89,7 @@
       });
   });
 
-  // --- CW3: utwórz nowy post ---
+ 
   cw3.addEventListener("click", function () {
     const title = prompt("Podaj tytuł nowego posta:");
     const body = prompt("Podaj treść nowego posta:");
